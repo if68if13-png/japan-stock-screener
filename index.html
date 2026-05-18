@@ -98,7 +98,7 @@ function DetailModal({ stock, apiKey, onClose }) {
       fetch("https://api.anthropic.com/v1/messages",{
         method:"POST",
         headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:500,messages:[{role:"user",content:INTRO_PROMPT(stock.name,stock.code,stock.sector)}]})
+        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:500,messages:[{role:"user",content:INTRO_PROMPT(stock.name,stock.code,stock.sector)}]})
       }).then(r=>r.json()).then(d=>setIntro(d.content?.[0]?.text||"情報を取得できませんでした")).catch(()=>setIntro("情報の取得に失敗しました。")).finally(()=>setIntroLoading(false));
     }
   }, [slide]);
@@ -248,7 +248,7 @@ function App() {
       const res = await fetch("https://api.anthropic.com/v1/messages",{
         method:"POST",
         headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:2000,system:prompt,messages:[{role:"user",content:"上記条件でスクリーニングしてJSON配列のみ返してください。"}]})
+        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:2000,system:prompt,messages:[{role:"user",content:"上記条件でスクリーニングしてJSON配列のみ返してください。"}]})
       });
       const data = await res.json();
       if (data.error) throw new Error(data.error.message);
