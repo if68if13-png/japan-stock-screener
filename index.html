@@ -248,7 +248,7 @@ function App() {
       const res = await fetch("https://api.anthropic.com/v1/messages",{
         method:"POST",
         headers:{"Content-Type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:2000,system:prompt,messages:[{role:"user",content:"上記条件でスクリーニングしてJSON配列のみ返してください。"}]})
+        body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:3000,system:prompt,messages:[{role:"user",content:"上記条件でスクリーニングしてJSON配列のみ返してください。"}]})
       });
       const data = await res.json();
       if (data.error) throw new Error(data.error.message);
